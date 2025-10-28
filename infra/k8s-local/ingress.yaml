@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: coll-e3bd1821eb164ae696985af3c5231ed6-ing
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - host: coll-e3bd1821eb164ae696985af3c5231ed6.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: coll-e3bd1821eb164ae696985af3c5231ed6-srv
+                port:
+                  number: 80
+
